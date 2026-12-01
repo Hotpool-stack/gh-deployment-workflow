@@ -28,7 +28,7 @@ jobs:
 
       - name: verify HTML file exists
         run: |
-          if [ -f "page.html" ]; then
+          if [ -f "index.html" ]; then
             echo "index.html found ! Ready to deploy"
           
           else
