@@ -7,9 +7,9 @@ on:
 env:
   SITE_TITLE: "my github action project"
   NODE_VERSION: "20"
-  
+
 permissions:
-  content: read
+  contents: read # 'content' වෙනුවට 'contents' ලෙස නිවැරදි කර ඇත
   pages: write
   id-token: write
 
@@ -18,48 +18,44 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-          # Step 1: Repository එකේ ඇති code එක runner පරිගණකය වෙත ලබා ගැනීම
-    - name: checkout repository code
-      uses: actions/checkout@v4
+      - name: checkout repository code
+        uses: actions/checkout@v4
 
-            # Step 2: Terminal විධානයක් (run) මගින් environment variable එකක් පෙන්වීම
-    - name: display project info
-      run: |
-        echo "project name: $SITE_TITLE"
-        echo "running on branch: ${{github.ref_name}}"
+      - name: display project info
+        run: |
+          echo "project name: $SITE_TITLE"
+          echo "running on branch: ${{ github.ref_name }}"
 
-    - name: verify HTML file exists
-      run: | 
-        if [  -f "page.html"  ]; then
-          echo "page.html found ! Ready to deploy"
-        else
-          echo "error:page.html not found"
-          exit 1
-
-        fi
+      - name: verify HTML file exists
+        run: |
+          if [ -f "page.html" ]; then
+            echo "page.html found ! Ready to deploy"
+          else
+            echo "error:page.html not found"
+            exit 1
+          fi
 
   deploy-to-pages:
     needs: build-and-test
-    if: github.ref =='refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     environment:
       name: github-pages
-      url: ${{steps.deployment.outputs.page_url}}
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-    - name:checkout code
-      uses: actions/checkout@v4
+      - name: checkout code # 'name:' ට පසුව space එකක් තබා ඇත
+        uses: actions/checkout@v4
 
-    - name: setup github page
-      uses: actions/configure-pages@v5
+      - name: setup github page
+        uses: actions/configure-pages@v5
 
-    - name: upload website files
-      uses: actions/upload-pages-artifact@v3
-      with:
-        path: '.' # '.' යනු ප්‍රධාන folder එකේ ඇති සියලුම ගොනු තෝරා ගැනීමයි
-    - name: deploy to github pages
-      id: develpment # මෙම step එකට ID එකක් ලබා දීම (ඉහත url ලබා ගැනීමට භාවිතා කරයි)
-      uses: actions/deploy-pages@v4
-      
-      
+      - name: upload website files
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: deploy to github pages
+        id: deployment # 'develpment' වෙනුවට 'deployment' ලෙස නිවැරදි කර ඇත
+        uses: actions/deploy-pages@v4
