@@ -5,7 +5,7 @@ A CI/CD pipeline built using **GitHub Actions** to automatically test and deploy
 
 ## 🔗 Project & Demo Links
 - **Live Website:** [https://github.io](https://github.io)
-- **Project Reference:** [roadmap.sh - GitHub Actions Deployment Workflow](https://roadmap.sh)
+- **Project Reference:** [https://roadmap.sh](https://roadmap.sh)
 
 ## ⚙️ How It Works
 The workflow is defined in `.github/workflows/main.yml` and consists of two main jobs:
